@@ -17,40 +17,64 @@
     (is-equal direction (robot-simulator:direction robot))
     (is-equal position (robot-simulator:position robot))))
 
-(defmacro test-direction (turn position directions)
-  `(deftest ,turn
-     (let ((robot (robot-simulator:create)))
-       (robot-simulator:place robot 'north ,position)
-       (lists:foreach
-         (lambda (direction)
-           (funcall (fun robot-simulator ,turn 1) robot)
-           (is-equal direction (robot-simulator:direction robot))
-           (is-equal ,position (robot-simulator:position robot)))
-         ,directions))))
+(deftest left
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'north #(3 4))
+    (lists:foreach
+      (lambda (direction)
+        (robot-simulator:left robot)
+        (is-equal direction (robot-simulator:direction robot))
+        (is-equal #(3 4) (robot-simulator:position robot)))
+      '(west south east north))))
 
-(test-direction left  #(3 4) '(west south east north))
-(test-direction right #(5 6) '(east south west north))
+(deftest right
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'north #(5 6))
+    (lists:foreach
+      (lambda (direction)
+        (robot-simulator:right robot)
+        (is-equal direction (robot-simulator:direction robot))
+        (is-equal #(5 6) (robot-simulator:position robot)))
+      '(east south west north))))
 
-(defmacro test-advance (direction start end)
-  `(deftest ,(list_to_atom (++ "advance-" (atom_to_list direction)))
-     (let ((robot (robot-simulator:create)))
-       (robot-simulator:place robot (quote ,direction) ,start)
-       (robot-simulator:advance robot)
-       (is-equal (quote ,direction) (robot-simulator:direction robot))
-       (is-equal ,end (robot-simulator:position robot)))))
+(deftest advance-north
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'north #(7 8))
+    (robot-simulator:advance robot)
+    (is-equal 'north (robot-simulator:direction robot))
+    (is-equal #(7 9) (robot-simulator:position robot))))
 
-(test-advance north #( 7  8) #( 7  9))
-(test-advance south #( 9 10) #( 9  9))
-(test-advance east  #(11 12) #(12 12))
-(test-advance west  #(13 14) #(12 14))
+(deftest advance-south
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'south #(9 10))
+    (robot-simulator:advance robot)
+    (is-equal 'south (robot-simulator:direction robot))
+    (is-equal #(9 9) (robot-simulator:position robot))))
 
-(defmacro test-control (string direction position)
-  `(deftest ,(list_to_atom (++ "control-" string))
-     (let ((robot (robot-simulator:create)))
-       (robot-simulator:place robot 'north #(7 3))
-       (robot-simulator:control robot ,string)
-       (is-equal (quote ,direction) (robot-simulator:direction robot))
-       (is-equal ,position (robot-simulator:position robot)))))
+(deftest advance-east
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'east #(11 12))
+    (robot-simulator:advance robot)
+    (is-equal 'east (robot-simulator:direction robot))
+    (is-equal #(12 12) (robot-simulator:position robot))))
 
-(test-control "RAALAL"  west  #(9 4))
-(test-control "unknown" north #(7 3))
+(deftest advance-west
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'west #(13 14))
+    (robot-simulator:advance robot)
+    (is-equal 'west (robot-simulator:direction robot))
+    (is-equal #(12 14) (robot-simulator:position robot))))
+
+(deftest control-RAALAL
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'north #(7 3))
+    (robot-simulator:control robot "RAALAL")
+    (is-equal 'west (robot-simulator:direction robot))
+    (is-equal #(9 4) (robot-simulator:position robot))))
+
+(deftest control-unknown
+  (let ((robot (robot-simulator:create)))
+    (robot-simulator:place robot 'north #(7 3))
+    (robot-simulator:control robot "unknown")
+    (is-equal 'north (robot-simulator:direction robot))
+    (is-equal #(7 3) (robot-simulator:position robot))))
