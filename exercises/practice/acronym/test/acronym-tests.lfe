@@ -4,21 +4,31 @@
 
 (include-lib "ltest/include/ltest-macros.lfe")
 
-(defun acronyms_test_ ()
-  (lists:map #'make-test/1 (cases)))
+(deftest basic
+  (is-equal "PNG" (acronym:abbreviate "Portable Network Graphics")))
 
-(defun make-test
-  (((tuple description input expected))
-   (tuple description (lambda () (is-equal expected (acronym:abbreviate input))))))
-  
-(defun cases ()
-  (list
-   (tuple "basic" "Portable Network Graphics" "PNG")
-   (tuple "lowercase words" "Ruby on Rails" "ROR")
-   (tuple "punctuation" "First In, First Out" "FIFO")
-   (tuple "all caps word" "GNU Image Manipulation Program" "GIMP")
-   (tuple "punctuation without whitespace" "Complementary metal-oxide semiconductor" "CMOS")
-   (tuple "very long abbreviation" "Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me" "ROTFLSHTMDCOALM")
-   (tuple "consecutive delimiters" "Something - I made up from thin air" "SIMUFTA")
-   (tuple "apostrophes" "Halley's Comet" "HC")
-   (tuple "underscore emphasis" "The Road _Not_ Taken" "TRNT")))
+(deftest lowercase-words
+  (is-equal "ROR" (acronym:abbreviate "Ruby on Rails")))
+
+(deftest punctuation
+  (is-equal "FIFO" (acronym:abbreviate "First In, First Out")))
+
+(deftest all-caps-word
+  (is-equal "GIMP" (acronym:abbreviate "GNU Image Manipulation Program")))
+
+(deftest punctuation-without-whitespace
+  (is-equal "CMOS" (acronym:abbreviate "Complementary metal-oxide semiconductor")))
+
+(deftest very-long-abbreviation
+  (is-equal "ROTFLSHTMDCOALM"
+            (acronym:abbreviate
+             "Rolling On The Floor Laughing So Hard That My Dogs Came Over And Licked Me")))
+
+(deftest consecutive-delimiters
+  (is-equal "SIMUFTA" (acronym:abbreviate "Something - I made up from thin air")))
+
+(deftest apostrophes
+  (is-equal "HC" (acronym:abbreviate "Halley's Comet")))
+
+(deftest underscore-emphasis
+  (is-equal "TRNT" (acronym:abbreviate "The Road _Not_ Taken")))
