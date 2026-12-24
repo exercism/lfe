@@ -4,28 +4,36 @@
 
 (include-lib "ltest/include/ltest-macros.lfe")
 
-(defmacro test-earth-and-planet (seconds age-on-earth planet age-on-planet)
-  `(deftest ,(list_to_atom (++ "age-in-" (atom_to_list planet) "-years"))
-     (is-equal 'true 'true)
-     (equal-float? (space-age:age-on 'earth ,seconds) ,age-on-earth)
-     (equal-float? (space-age:age-on (quote ,planet) ,seconds) ,age-on-planet)))
-
 (deftest age-in-earth-years
   (equal-float? (space-age:age-on 'earth 1000000000) 31.69))
 
-(test-earth-and-planet 2134835688 67.65 mercury 280.88)
+(deftest age-in-mercury-years
+  (equal-float? (space-age:age-on 'earth 2134835688) 67.65)
+  (equal-float? (space-age:age-on 'mercury 2134835688) 280.88))
 
-(test-earth-and-planet 189839836 6.02 venus 9.78)
+(deftest age-in-venus-years
+  (equal-float? (space-age:age-on 'earth 189839836) 6.02)
+  (equal-float? (space-age:age-on 'venus 189839836) 9.78))
 
-(test-earth-and-planet 2329871239 73.83 mars 39.25)
+(deftest age-in-mars-years
+  (equal-float? (space-age:age-on 'earth 2329871239) 73.83)
+  (equal-float? (space-age:age-on 'mars 2329871239) 39.25))
 
-(test-earth-and-planet 901876382 28.58 jupiter 2.41)
+(deftest age-in-jupiter-years
+  (equal-float? (space-age:age-on 'earth 901876382) 28.58)
+  (equal-float? (space-age:age-on 'jupiter 901876382) 2.41))
 
-(test-earth-and-planet 3000000000 95.06 saturn 3.23)
+(deftest age-in-saturn-years
+  (equal-float? (space-age:age-on 'earth 3000000000) 95.06)
+  (equal-float? (space-age:age-on 'saturn 3000000000) 3.23))
 
-(test-earth-and-planet 3210123456 101.72 uranus 1.21)
+(deftest age-in-uranus-years
+  (equal-float? (space-age:age-on 'earth 3210123456) 101.72)
+  (equal-float? (space-age:age-on 'uranus 3210123456) 1.21))
 
-(test-earth-and-planet 8210123456 260.16 neptune 1.58)
+(deftest age-in-neptune-years
+  (equal-float? (space-age:age-on 'earth 8210123456) 260.16)
+  (equal-float? (space-age:age-on 'neptune 8210123456) 1.58))
 
 (defun equal-float? (x y) (is-equal y (round x 2)))
 
